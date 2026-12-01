@@ -35,15 +35,19 @@ LINE = SETUP + ", " + TURN
 EXPECTED = "Mashed potatoes are just baby food adults are allowed to eat in public, and the gravy is the disguise that lets the whole table pretend otherwise."
 
 
+def validate_line(line: str) -> None:
+    """Gate: the assembled line must be exactly the v4 final, 1-180
+    characters, a single line, one sentence, not blank."""
+    assert line == EXPECTED, "assembled line drifted from the v4 final"
+    assert len(line) == 146, "line must be 146 characters"
+    assert 1 <= len(line) <= 180, "line must be 1-180 characters"
+    assert len(line.split()) == 26, "line must be about 25 words"
+    assert line.count(".") == 1 and line.endswith("."), "line must be one sentence"
+    assert "\n" not in line and line.strip(), "line must be a single non-blank line"
+
+
 def main() -> int:
-    # Gate: the assembled line must be exactly the v4 final, 1-180
-    # characters, a single line, one sentence, not blank.
-    assert LINE == EXPECTED, "assembled line drifted from the v4 final"
-    assert len(LINE) == 146, "line must be 146 characters"
-    assert 1 <= len(LINE) <= 180, "line must be 1-180 characters"
-    assert len(LINE.split()) == 26, "line must be about 25 words"
-    assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
-    assert "\n" not in LINE and LINE.strip(), "line must be a single non-blank line"
+    validate_line(LINE)
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
